@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحدي خاص</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0d1117;
+      color: #00ff88;
+      font-family: Tahoma, Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      transition: background-color 0.5s ease;
+    }
+    .box {
+      max-width: 420px;
+      border: 2px solid #00ff88;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+    }
+    button {
+      margin-top: 18px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background-color: #00ff88;
+      color: #0d1117;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="card">
+    <h2 id="title">رسالة مشفرة لك 🔐</h2>
+    <p id="desc">اضغط على الزر بالأسفل لفك تشفير الرسالة الخاصة.</p>
+    <button id="btn" onclick="startPrank()">فك التشفير الآن</button>
+  </div>
+
+  <script>
+    function startPrank() {
+      const title = document.getElementById("title");
+      const desc = document.getElementById("desc");
+      const btn = document.getElementById("btn");
+      const card = document.getElementById("card");
+
+      btn.style.display = "none";
+      title.innerText = "جاري فك التشفير... ⏳";
+      desc.innerText = "تحليل البوابات المنطقية... 35%";
+
+      setTimeout(() => {
+        desc.innerText = "تم تجاوز بوابة XOR بنجاح... 80%";
+      }, 1200);
+
+      setTimeout(() => {
+        document.body.style.backgroundColor = "#1f2937";
+        card.style.borderColor = "#fbbf24";
+        title.style.color = "#fbbf24";
+        title.innerText = "تعيش وتاكل غيرها! 😂";
+        desc.style.color = "#ffffff";
+        desc.innerText = "قلت لك أتحدّاك! لا فيروسات ولا هم يحزنون، مجرد كود HTML بسيط من تصميم زميلك المبرمج.";
+      }, 2600);
+    }
+  </script>
+
+</body>
+</html>
